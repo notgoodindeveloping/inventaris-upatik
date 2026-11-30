@@ -1,58 +1,117 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistem Informasi Inventaris UPA TIK
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web berbasis **Laravel** untuk mengelola data aset dan inventaris perangkat di lingkungan **UPA TIK**, dilengkapi dengan fitur pembuatan label **QR Code** otomatis, pencatatan riwayat perawatan perangkat, serta pemindaian QR Code berbasis kamera untuk pengecekan status barang secara cepat.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur Utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 1. Manajemen Hak Akses (`Superadmin` & `Admin`)
+* **Superadmin**: Memiliki akses penuh untuk mengelola akun pengguna dengan role `admin` (tambah, edit, reset password, dan hapus akun) serta seluruh modul inventaris.
+* **Admin**: Mengelola data inventaris barang, data master (kategori & supplier), pencatatan riwayat perawatan, pembuatan serta pencetakan label QR Code.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 2. Inventaris Barang & Otomatisasi QR Code
+* CRUD data perangkat lengkap dengan unggah foto barang, nomor seri, kondisi fisik (`Baik`, `Rusak Ringan`, `Rusak Berat`), dan status ketersediaan (`Tersedia`, `Dipinjam`, `Diperbaiki`, `Dihapuskan`).
+* **Generate QR Code Otomatis**: Setiap barang yang ditambahkan otomatis menghasilkan QR Code dalam format SVG yang mengarah ke halaman detail barang tersebut.
+* **Cetak Label Stiker QR**: Halaman cetak khusus siap print untuk ditempelkan pada fisik perangkat.
 
-## Learning Laravel
+### 3. Pemindaian QR Code & Pengecekan Publik
+* **Web QR Scanner (`/scan-qr`)**: Memindai label QR menggunakan kamera perangkat (PC/laptop/smartphone) maupun pencarian manual berdasarkan `kode_inventaris`.
+* **Halaman Detail Publik (`/cek-barang/{kode}`)**: Dapat diakses tanpa login untuk melihat spesifikasi, foto, kondisi, status ketersediaan, dan riwayat pemeliharaan perangkat. Jika dibuka dalam keadaan login sebagai Admin/Superadmin, tombol pintasan pengelolaan barang akan otomatis ditampilkan.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 4. Riwayat Perawatan & Data Master
+* Pencatatan log servis/perbaikan perangkat beserta biaya dan petugas penanggung jawab.
+* **Sinkronisasi Status Otomatis**: Status pengerjaan `Proses` otomatis mengubah status barang menjadi `Diperbaiki`, dan status `Selesai` mengembalikannya menjadi `Tersedia`.
+* Pengelolaan data master **Kategori Barang** dan **Supplier**.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Teknologi yang Digunakan
 
-## Agentic Development
+* **Backend**: PHP 8.x, Laravel Framework
+* **Database**: MySQL (`db_inventaris_upatik`)
+* **Frontend**: AdminLTE v4, Bootstrap 5, Bootstrap Icons
+* **QR Code Generator**: `simplesoftwareio/simple-qrcode`
+* **QR Code Scanner**: `html5-qrcode`
+* **Local Server**: Laragon
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+---
 
-```bash
-composer require laravel/boost --dev
+## Struktur Database
 
-php artisan boost:install
-```
+Database `db_inventaris_upatik` terdiri dari 5 tabel utama:
+1. `users` — Menyimpan data akun `superadmin` dan `admin`.
+2. `kategori` — Menyimpan pengelompokan jenis perangkat inventaris.
+3. `supplier` — Menyimpan data vendor atau penyedia barang.
+4. `barang` — Menyimpan data utama aset, kode inventaris, payload QR Code, foto, kondisi, dan status.
+5. `riwayat_perawatan` — Menyimpan histori pemeliharaan dan perbaikan tiap perangkat.
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## Panduan Instalasi Lokal (Laragon)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+1. **Clone Repositori**
+   ```bash
+   git clone [https://github.com/username-anda/inventaris-upatik.git](https://github.com/username-anda/inventaris-upatik.git)
+   cd inventaris-upatik
+   ```
 
-## Code of Conduct
+2. **Instal Dependensi Composer**
+   ```bash
+   composer install
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+3. **Konfigurasi Environment (`.env`)**
+   Salin file `.env.example` menjadi `.env`, lalu buat *application key*:
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   Sesuaikan pengaturan database dan driver sesi pada file `.env`:
+   ```env
+   APP_NAME="Inventaris UPA TIK"
+   APP_URL=[http://inventaris-upatik.test](http://inventaris-upatik.test)
 
-## Security Vulnerabilities
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=db_inventaris_upatik
+   DB_USERNAME=root
+   DB_PASSWORD=
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+   SESSION_DRIVER=file
+   CACHE_STORE=file
+   QUEUE_CONNECTION=sync
+   FILESYSTEM_DISK=public
+   ```
 
-## License
+4. **Impor Database SQL**
+   * Jalankan layanan **MySQL** di Laragon.
+   * Buka **HeidiSQL** atau **phpMyAdmin**, lalu impor file `database/db_inventaris_upatik.sql`.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+5. **Aktifkan Storage Link & Isi Data Awal (Seeder)**
+   ```bash
+   php artisan storage:link
+   php artisan db:seed
+   ```
+
+6. **Jalankan Aplikasi**
+   * Muat ulang (*Reload*) Apache di Laragon dan akses melalui **`http://inventaris-upatik.test`**, atau jalankan server lokal Artisan:
+     ```bash
+     php artisan serve
+     ```
+
+---
+
+## Akun Bawaan (Hasil Seeder)
+
+| Role | Username | Email | Password |
+| :--- | :--- | :--- | :--- |
+| **Superadmin** | `superadmin` | `superadmin@upatik.test` | `password123` |
+| **Admin** | `admin` | `admin@upatik.test` | `password123` |
+
+---
+
+## Catatan Pengujian Kamera Scanner
+
+Browser modern mewajibkan koneksi aman (**HTTPS**) atau `localhost` (`127.0.0.1`) untuk memberikan izin akses kamera pada halaman `/scan-qr`. Jika menguji pemindaian lewat domain lokal `.test` atau perangkat smartphone dalam satu jaringan, aktifkan fitur **SSL** di Laragon atau gunakan layanan *tunneling* HTTPS seperti Ngrok / Laragon Quick-Share.
