@@ -36,7 +36,6 @@ class MasterDataSeeder extends Seeder
         Barang::updateOrCreate(
             ['kode_inventaris' => 'INV-TIK-2026-001'],
             [
-                'qr_code' => 'INV-TIK-2026-001',
                 'nama_barang' => 'Router MikroTik CCR2004',
                 'kategori_id' => $kategoriJaringan->id,
                 'supplier_id' => $supplier->id,

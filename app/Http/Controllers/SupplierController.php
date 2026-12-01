@@ -50,6 +50,10 @@ class SupplierController extends Controller
 
     public function destroy(Supplier $supplier): RedirectResponse
     {
+        if ($supplier->barang()->exists()) {
+            return back()->with('error', 'Supplier tidak dapat dihapus karena masih digunakan oleh data barang.');
+        }
+
         $supplier->delete();
 
         return redirect()->route('supplier.index')

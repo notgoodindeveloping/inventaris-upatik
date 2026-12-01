@@ -25,7 +25,7 @@
                         {!! $qrSvg !!}
                     </div>
                     <div class="fw-bold font-monospace fs-5">{{ $barang->kode_inventaris }}</div>
-                    <div class="text-muted small mb-3 text-break">{{ $barang->qr_code }}</div>
+                    <div class="text-muted small mb-3 text-break">{{ $qrPayload }}</div>
 
                     <div class="d-grid gap-2">
                         <a href="{{ route('barang.cetak-qr', $barang) }}" target="_blank" class="btn btn-primary">

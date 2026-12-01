@@ -36,13 +36,11 @@
                         <div class="mb-3">
                             <label for="kode_inventaris" class="form-label">Kode Inventaris <span class="text-danger">*</span></label>
                             <input type="text"
-                                   name="kode_inventaris"
-                                   id="kode_inventaris"
-                                   class="form-control @error('kode_inventaris') is-invalid @enderror"
-                                   value="{{ old('kode_inventaris', $barang->kode_inventaris) }}"
-                                   maxlength="50"
-                                   required>
-                            <div class="form-text">Jika kode inventaris diubah, QR Code akan otomatis diperbarui mengikuti kode baru.</div>
+                                id="kode_inventaris"
+                                class="form-control bg-light"
+                                value="{{ $barang->kode_inventaris }}"
+                                readonly>
+                            <div class="form-text">Kode inventaris dikunci agar label QR fisik yang sudah dicetak tetap valid.</div>
                             @error('kode_inventaris')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
@@ -199,11 +197,14 @@
                                         id="status"
                                         class="form-select @error('status') is-invalid @enderror"
                                         required>
-                                    @foreach (['Tersedia', 'Dipinjam', 'Diperbaiki', 'Dihapuskan'] as $statusOption)
+                                    @foreach (['Tersedia', 'Dipinjam', 'Dihapuskan'] as $statusOption)
                                         <option value="{{ $statusOption }}" {{ old('status', $barang->status) === $statusOption ? 'selected' : '' }}>
                                             {{ $statusOption }}
                                         </option>
                                     @endforeach
+                                    @if ($barang->status === 'Diperbaiki')
+                                        <option value="Diperbaiki" selected>Diperbaiki (Otomatis dari Riwayat Perawatan)</option>
+                                    @endif
                                 </select>
                                 @error('status')
                                     <div class="invalid-feedback">{{ $message }}</div>

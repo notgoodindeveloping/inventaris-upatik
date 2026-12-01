@@ -53,7 +53,7 @@ class RiwayatPerawatanController extends Controller
 
         DB::transaction(function () use ($validated) {
             $riwayat = RiwayatPerawatan::create($validated);
-            $this->sinkronkanStatusBarang($riwayat->barang, $validated['status_pengerjaan']);
+            $this->sinkronkanStatusBarang($riwayat->barang);
         });
 
         return redirect()->route('riwayat-perawatan.index')
@@ -72,32 +72,45 @@ class RiwayatPerawatanController extends Controller
         ]);
 
         DB::transaction(function () use ($riwayatPerawatan, $validated) {
+            $barangLamaId = $riwayatPerawatan->barang_id;
             $riwayatPerawatan->update($validated);
-            $riwayatPerawatan->load('barang');
-            $this->sinkronkanStatusBarang($riwayatPerawatan->barang, $validated['status_pengerjaan']);
+
+            if ($barangLamaId !== (int) $validated['barang_id']) {
+                $this->sinkronkanStatusBarang(Barang::find($barangLamaId));
+            }
+
+            $this->sinkronkanStatusBarang(Barang::find($validated['barang_id']));
         });
 
         return redirect()->route('riwayat-perawatan.index')
             ->with('success', 'Catatan riwayat perawatan berhasil diperbarui.');
     }
 
-    public function destroy(RiwayatPerawatan $riwayatPerawatan): RedirectResponse
+public function destroy(RiwayatPerawatan $riwayatPerawatan): RedirectResponse
     {
-        $riwayatPerawatan->delete();
+        DB::transaction(function () use ($riwayatPerawatan) {
+            $barang = $riwayatPerawatan->barang;
+            $riwayatPerawatan->delete();
+            $this->sinkronkanStatusBarang($barang);
+        });
 
         return redirect()->route('riwayat-perawatan.index')
             ->with('success', 'Catatan riwayat perawatan berhasil dihapus.');
     }
 
-    private function sinkronkanStatusBarang(?Barang $barang, string $statusPengerjaan): void
+private function sinkronkanStatusBarang(?Barang $barang): void
     {
         if (!$barang) {
             return;
         }
 
-        if ($statusPengerjaan === 'Proses') {
+        $masihDalamProses = $barang->riwayatPerawatan()
+            ->where('status_pengerjaan', 'Proses')
+            ->exists();
+
+        if ($masihDalamProses && $barang->status !== 'Dihapuskan') {
             $barang->update(['status' => 'Diperbaiki']);
-        } elseif ($statusPengerjaan === 'Selesai' && $barang->status === 'Diperbaiki') {
+        } elseif (!$masihDalamProses && $barang->status === 'Diperbaiki') {
             $barang->update(['status' => 'Tersedia']);
         }
     }

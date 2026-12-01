@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cetak Label QR - {{ $barang->kode_inventaris }}</title>
     <style>
         body {
@@ -11,9 +12,11 @@
             align-items: center;
             min-height: 100vh;
             margin: 0;
+            background-color: #f8f9fa;
         }
         .label-box {
-            border: 2px solid #000;
+            background-color: #ffffff;
+            border: 2px solid #000000;
             border-radius: 8px;
             padding: 16px;
             width: 260px;
@@ -23,7 +26,7 @@
             font-size: 13px;
             font-weight: bold;
             letter-spacing: 0.5px;
-            border-bottom: 1px solid #000;
+            border-bottom: 1px solid #000000;
             padding-bottom: 6px;
             margin-bottom: 12px;
         }
@@ -34,11 +37,31 @@
         }
         .nama {
             font-size: 12px;
-            color: #333;
+            color: #333333;
             margin-top: 4px;
         }
+        .no-print {
+            text-align: center;
+            margin-top: 14px;
+        }
+        .btn-print {
+            padding: 6px 14px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .btn-back {
+            margin-left: 8px;
+            font-size: 13px;
+            text-decoration: none;
+            color: #0d6efd;
+        }
         @media print {
-            .no-print { display: none; }
+            body {
+                background-color: #ffffff;
+            }
+            .no-print {
+                display: none;
+            }
         }
     </style>
 </head>
@@ -50,9 +73,9 @@
             <div class="kode">{{ $barang->kode_inventaris }}</div>
             <div class="nama">{{ $barang->nama_barang }}</div>
         </div>
-        <div class="no-print" style="text-align: center; margin-top: 12px;">
-            <button onclick="window.print()">Cetak Ulang</button>
-            <a href="{{ route('barang.show', $barang) }}" style="margin-left: 8px;">Kembali</a>
+        <div class="no-print">
+            <button type="button" class="btn-print" onclick="window.print()">Cetak Ulang</button>
+            <a href="{{ route('barang.show', $barang) }}" class="btn-back">Kembali</a>
         </div>
     </div>
 </body>

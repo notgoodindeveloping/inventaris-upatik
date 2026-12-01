@@ -207,7 +207,7 @@
                                         id="status"
                                         class="form-select @error('status') is-invalid @enderror"
                                         required>
-                                    @foreach (['Tersedia', 'Dipinjam', 'Diperbaiki', 'Dihapuskan'] as $statusOption)
+                                    @foreach (['Tersedia', 'Dipinjam', 'Dihapuskan'] as $statusOption)
                                         <option value="{{ $statusOption }}" {{ old('status', 'Tersedia') === $statusOption ? 'selected' : '' }}>
                                             {{ $statusOption }}
                                         </option>
