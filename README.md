@@ -85,9 +85,11 @@ Database `db_inventaris_upatik` terdiri dari 5 tabel utama:
    FILESYSTEM_DISK=public
    ```
 
-4. **Impor Database SQL**
-   * Jalankan layanan **MySQL** di Laragon.
-   * Buka **HeidiSQL** atau **phpMyAdmin**, lalu impor file `database/db_inventaris_upatik.sql`.
+4. **Jalankan Migrasi Database & Seeder**
+   Pastikan layanan **MySQL** di Laragon berjalan dan database `db_inventaris_upatik` sudah dibuat, lalu jalankan:
+   ```bash
+   php artisan migrate --seed
+   php artisan storage:link
 
 5. **Aktifkan Storage Link & Isi Data Awal (Seeder)**
    ```bash
